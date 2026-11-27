@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#23352d"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>今日训练与备餐</title><link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{color-scheme:light;--bg:#f4f1e8;--paper:#fffdf7;--line:#dadfd2;--dark:#23352d;--ink:#20322a;--mute:#536257;--sage:#e4eddf;--lime:#def18c;--gold:#f7ecd0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}main,.wrap{width:min(960px,calc(100% - 28px));margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,7vw,60px);letter-spacing:-.07em;line-height:1.1;margin:6px 0 10px}h2{font-size:23px;line-height:1.25;margin-bottom:6px}h3{font-size:16px}.ey{font-size:12px;font-weight:800;letter-spacing:.11em}.small{font-size:13px;color:var(--mute)}.hero{background:var(--dark);color:#fffef5;padding:24px 0 20px}.hero p{color:#e4eade}.hero .ey{color:var(--lime)}.herogrid,.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.herogrid{margin-top:17px}.heroMetric{border:1px solid #72877a;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:8px}.heroMetric b{color:var(--lime);font-size:21px}nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}nav .wrap{display:flex;gap:17px;align-items:center;min-height:44px;flex-wrap:wrap}a{color:#245949;text-underline-offset:3px}nav a{font-size:14px;font-weight:750;text-decoration:none}main{padding:12px 0 30px}.card{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:15px;min-width:0;margin:0 0 11px;scroll-margin-top:58px}.card.green{background:var(--sage)}.card.gold{background:var(--gold)}.bar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}button,input,select{font:inherit;color:inherit}button,.btn{border:1px solid #8ca08f;border-radius:9px;background:#fafbf1;min-height:44px;padding:6px 11px;font-weight:720;cursor:pointer}button.main{background:var(--dark);color:white;border-color:var(--dark)}button:disabled{opacity:.46;cursor:default}input:not([type=checkbox]),select{width:100%;min-width:0;border:1px solid #aab8ac;border-radius:8px;background:white;min-height:44px;padding:6px 8px}input[type=date]{width:155px;max-width:100%}input[type=checkbox]{accent-color:#376448;width:18px;height:18px;flex:none}label.field{font-size:13px;font-weight:700;display:grid;gap:3px;min-width:0}.pill{display:inline-block;background:var(--sage);padding:2px 7px;border-radius:5px;font-size:12px;font-weight:750}.note{margin-top:8px;font-size:14px}.hint{margin:9px 0 0;background:#f0f2e5;padding:8px 9px;border-radius:8px;font-size:13px}details{margin-top:9px}summary{cursor:pointer;font-weight:750;font-size:14px;min-height:34px}.queue{font-weight:800;font-size:20px;margin:6px 0}.entry{display:flex;align-items:center;gap:8px;margin-top:5px;min-height:38px;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}.daymeal{border-top:1px solid var(--line);padding:8px 0;margin-top:4px}.daymeal label{display:flex;gap:8px;align-items:center;min-height:32px}.ingredients{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:14px}.metric{padding:8px;border:1px solid var(--line);border-radius:8px}.metric b{display:block;font-variant-numeric:tabular-nums;font-size:19px}.weekrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px}.weekrow button{font-size:12px;min-width:0;padding:4px 1px;font-weight:500;line-height:1.25;min-height:43px}.weekrow button[aria-pressed=true]{background:var(--dark);color:white}.weekrow b{display:block}.setup{padding:9px 0;border-top:1px solid var(--line)}.setup .cols{margin-top:5px}.footer{padding:4px 0 18px;font-size:13px}.footer a{display:inline-block;margin-right:7px}[hidden]{display:none!important}:focus-visible{outline:3px solid #458568;outline-offset:2px}
+@media(max-width:520px){.card{padding:12px}.desktopCols{display:block}main,.wrap{width:calc(100% - 22px)}.ingredients{font-size:13px}nav .wrap{gap:14px}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="ey">训练工作台 · 手机免登录版</div><h1>今天怎么练、怎么吃</h1><p>早上有氧，下午或晚上力量。按完成顺序接着练，不按星期重置。</p>
+<div class="herogrid"><div class="heroMetric"><b id="liftN">0 / 5</b><span>本周力量</span></div><div class="heroMetric"><b id="cardioN">0 / 4</b><span>本周有氧</span></div></div></div></header>
+<nav><div class="wrap"><a href="#day">今天</a><a href="#food">三餐</a><a href="#review">复盘</a><a href="#config">设置与备份</a></div></nav>
+<main>
+<section class="card green" id="day"><div class="bar"><div><div class="ey">01 / DATE</div><h2 id="dayTitle">今天</h2></div><label class="field">查看或补记日期<input type="date" id="date"></label></div>
+<div class="weekrow" id="weekrow" aria-label="所选日期这一周"></div>
+<p class="small note" id="weekHint"></p></section>
+<div class="cols desktopCols">
+<section class="card" id="morning"><div class="ey">02 / MORNING</div><h2>早起 · 称重与有氧</h2>
+<div class="cols"><label class="field">晨起体重 kg<input type="number" inputmode="decimal" id="weight" min="25" max="250" step=".1" placeholder="可跳过"></label>
+<label class="field">有氧实际分钟<input type="number" inputmode="numeric" id="minutes" min="1" max="180" step="1" placeholder="如 20"></label></div>
+<div class="actions"><button type="button" id="cardioDone" class="main">记一次有氧</button><button type="button" id="cardioClear" hidden>撤销有氧</button></div>
+<p class="hint" id="cardioAdvice"></p><details><summary>空腹怎么做更合适？</summary><p class="small">愿意空腹可先喝水，做快走或单车，保持能完整说话的强度，结束后正常吃早餐。空腹不是减脂的必要条件；不舒服就先停，下一次可以饭后做。头晕、发抖或心慌别硬撑，症状明显或反复请就医。</p></details>
+</section>
+<section class="card" id="strength"><div class="ey">03 / AFTERNOON OR EVENING</div><h2>力量 · 下一项</h2><p id="queue" class="queue"></p><p id="liftHint" class="small"></p><div id="exerciseList"></div>
+<div class="actions"><button type="button" class="main" id="liftDone">完成本次力量</button><button type="button" id="liftClear" hidden>撤销完成</button></div>
+<p class="small note">没练就不点完成，下次仍接这一项。选重和组次沿用你现有的安排；动作变形、关节痛或恢复差时减量，不补双倍。</p></section>
+</div>
+<section class="card" id="food"><div class="bar"><div><div class="ey">04 / EAT</div><h2>今天的食谱</h2></div><label class="field">按实际安排选日型<select id="mode"><option value="">按今日记录自动</option><option value="both">力量＋晨间有氧</option><option value="lift">仅力量</option><option value="cardio">仅晨间有氧</option><option value="rest">休息</option></select></label></div>
+<p id="mealTotal" class="note"></p><div id="meals"></div><p class="hint">早上做有氧，结束后吃早餐。下午或傍晚练力量，把午/晚餐里的部分土豆留在训练前后；太饿可把加餐挪到训练前。勾选只是记“吃过”，不等于精确入账。</p>
+<details><summary>称重口径、当天备餐与轮换</summary><p class="small" id="prep"></p><p class="small note">鸡胸和蔬菜用生重；玉米粒去芯称熟重、土豆去皮称熟重；牛油果只称果肉；橄榄油实称。奶、酸奶和水果是额外搭配。长期可不时轮换鱼、豆制品或其他瘦肉；预包装食品按标签估算。不要为了贴数字而饿着练。</p></details>
+<details><summary>消耗与菜单差值 · 粗估</summary><div class="cols"><label class="field">年龄（20–100 岁）<input type="number" id="age" inputmode="numeric" min="20" max="100" step="1" placeholder="未填写"></label><label class="field">不含训练的活动量<select id="activity"><option value="">未选择</option><option value="low">坐班、走动少</option><option value="mid">通勤或工作常走动</option><option value="high">工作走动很多</option></select></label></div><div class="cols note"><label class="field">身高 cm<input type="number" id="height" inputmode="decimal" min="120" max="220" step=".1" placeholder="未填写"></label><label class="field">用于估算的体重 kg<input type="number" id="body" inputmode="decimal" min="35" max="250" step=".1" placeholder="未填写"></label></div><p class="hint" id="energy"></p><p class="small note">用 Mifflin–St Jeor 估算静息代谢，乘以日常活动系数，再加扣除静息后的计划运动增量。只看长期趋势校准，不按手表数字临时补吃或扣餐。</p></details></section>
+<section class="card" id="review"><div class="ey">05 / REVIEW</div><h2>看周趋势，不追日波动</h2><div class="cols" id="trend"></div>
+<div class="cols note"><label class="field">腰围 cm（可每周量一次）<input type="number" id="waist" min="35" max="200" step=".1" inputmode="decimal"></label><label class="field">今天恢复<select id="feel"><option value="">未记录</option><option>正常</option><option>明显饥饿或疲劳</option><option>力量下降或睡眠变差</option><option>月经异常</option></select></label></div>
+<p class="hint" id="recovery"></p></section>
+<section class="card gold"><div class="ey">关于目标体重</div><p class="note">减脂不必设硬截止。此版本不预填任何人的体重、身高或目标。先连续执行 14 天，比较晨重周均值、腰围、力量和恢复；腰围在变、力量稳定，就不急着减餐。</p><p class="small note">明显疲劳、反复头晕、力量持续掉或月经改变时，先停热量缺口、减少训练压力；持续异常请就医。此页面向健康成年人；未成年、孕哺期、有进食障碍史或医疗限制者不要照此设缺口。</p></section>
+<section class="card" id="config"><div class="ey">06 / SETUP</div><h2>填入你已经设好的动作</h2><p class="small">每个部位留 4 格，可连同组次一起填（例如“高位下拉 3×10”）。不覆盖你的动作。空着也可先打总卡。</p>
+<label class="field note">第一次使用：从哪项接上？<select id="start"><option value="0">背</option><option value="1">肩</option><option value="2">腿＋小臂</option></select></label><p class="small">已有力量打卡后，自动沿用最后一项往下轮转。</p><details id="setup"><summary>编辑背／肩／腿＋小臂动作</summary><div id="templates"></div></details>
+<p class="small note" id="storageMsg" role="status">免登录网页只公开模板，打卡和身体资料存在此浏览器，不会上报，也不会和旧版自动同步。旧版 JSON 备份可在这里导入。</p>
+<div class="actions"><button type="button" id="backup">下载 JSON 备份</button><button type="button" id="restore">导入备份</button><input type="file" accept=".json,application/json" id="file" hidden></div>
+</section>
+<footer class="footer"><a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">CDC 成人 BMI</a><a href="https://pubmed.ncbi.nlm.nih.gov/25429252/">空腹与进食后有氧研究</a><a href="https://bjsm.bmj.com/content/57/17/1073">IOC 低能量可用性共识</a><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/">静息代谢公式</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10818145/">活动能耗汇编</a><a href="https://fdc.nal.usda.gov/">食物成分参考</a></footer>
+</main><script>
+const $=id=>document.getElementById(id), key='pocket-training-rotation-v2';
+const parts=['背','肩','腿＋小臂'], weekdays=['一','二','三','四','五','六','日'];
+const empty=()=>({days:{},moves:Array.from({length:3},()=>Array(4).fill('')),age:'',activity:'',height:'',body:'',start:0});
+let s=empty(), usable=true;
+const now=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const shift=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+const wday=d=>(new Date(d+'T12:00:00Z').getUTCDay()+6)%7;
+const week=d=>shift(d,-wday(d));
+let date=now();
+const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=()=>s.days[date]||{}, ensure=()=>s.days[date]??={};
+const sets=(d)=>Array.from({length:7},(_,j)=>shift(week(d),j));
+const count=d=>sets(d).reduce((a,k)=>{const u=s.days[k]||{};a[0]+=u.lift!=null?1:0;a[1]+=u.cardio>0?1:0;return a},[0,0]);
+const completed=()=>Object.keys(s.days).filter(k=>s.days[k].lift!=null).sort();
+const next=d=>{const last=completed().filter(k=>k<d).at(-1);return last?(s.days[last].lift+1)%3:s.start};
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));usable=true}catch{usable=false}if(!usable)$('storageMsg').textContent='当前浏览器未开放本地保存；关闭前请下载 JSON 备份。'};
+const write=(k,val)=>{ensure()[k]=val;save()};
+const modeNames={rest:'休息日',cardio:'仅有氧日',lift:'力量日',both:'双练日'};
+const food={
+ ch:['鸡胸肉',120,22.5],eg:['全蛋',143,12.6],co:['熟玉米粒',96,3.4],po:['熟土豆',87,1.9],av:['牛油果',160,2],oi:['橄榄油',884,0],nu:['原味坚果',600,19],
+ pe:['彩椒',30,1],br:['西兰花',34,2.8],cu:['黄瓜',15,.7],mi:['纯牛奶',61,3.2],yo:['无糖酸奶',63,4],ap:['苹果',52,.3],or:['橙子',47,.9]
+};
+const size={rest:[120,185,155],cardio:[150,200,180],lift:[165,245,205],both:[185,255,235]};
+const tiny=['早餐','午餐','晚餐','加餐'];
+function menu(m){
+ const [a,b,c]=size[m];
+ return [
+ ['鸡蛋玉米＋牛奶',{eg:50,co:a,mi:250,av:45}],
+ ['彩椒西兰花鸡胸＋土豆',{ch:115,po:b,pe:110,br:145,oi:11}],
+ ['橄榄油拌黄瓜＋鸡胸土豆',{ch:105,po:c,cu:150,br:100,oi:11,av:40}],
+ ['酸奶坚果＋水果',{yo:150,nu:20,ap:125,or:125}]];
+}
+function totals(ms){const all={};let en=0,pr=0;for(const [,x] of ms)for(const [k,g] of Object.entries(x)){all[k]=(all[k]||0)+g;en+=g*food[k][1]/100;pr+=g*food[k][2]/100}return {all,en,pr}}
+function mode(){const u=day();return u.mode||(u.lift!=null?(u.cardio?'both':'lift'):(u.cardio?'cardio':'rest'))}
+function parseNum(v,min,max){const n=+v;return v!==''&&Number.isFinite(n)&&n>=min&&n<=max?n:null}
+function energy(){
+ const a=parseNum($('age').value,20,100), f={low:[1.25,1.35],mid:[1.35,1.5],high:[1.50,1.70]}[$('activity').value];
+ const h=parseNum($('height').value,120,220),kg=parseNum($('body').value,35,250);
+ if(!a||!f||!h||!kg){$('energy').textContent='填写年龄、身高、体重及日常活动后显示；数据只保存在本机。';return}
+ const m=mode(), u=day(), ms=totals(menu(m)), rest=10*kg+6.25*h-5*a-161,
+ st=m==='lift'||m==='both'?40:0, ca=m==='cardio'||m==='both'?(u.cardio||20):0,
+ k=3.5*kg/200,lo=rest*f[0]+k*(2*st+2.5*ca),hi=rest*f[1]+k*(3*st+4.5*ca);
+ const r=n=>Math.round(n/10)*10,sign=n=>r(n)>0?'+'+r(n):r(n);
+ $('energy').textContent=`静息约 ${r(rest)} kcal；日常约 ${r(rest*f[0])}–${r(rest*f[1])}；运动另计约 ${r(lo-rest*f[0])}–${r(hi-rest*f[1])}；合计 ${r(lo)}–${r(hi)} kcal。与菜单差值 ${sign(lo-ms.en)} 到 ${sign(hi-ms.en)} kcal（正数为估计缺口）。力量按 40 分钟、有氧按 ${ca} 分钟估；若改计划，结果随之变化。`;
+}
+function drawFood(){
+ const m=mode(), ms=menu(m),u=day(),{all,en,pr}=totals(ms);
+ $('mode').value=u.mode||'';
+ $('mealTotal').textContent=modeNames[m]+' · 约 '+Math.round(en/10)*10+' kcal · 蛋白质约 '+Math.round(pr)+' g'+(!u.mode&&u.lift==null&&!u.cardio?'（还没打卡，计划训练的话请先手选日型）':'');
+ $('meals').innerHTML=ms.map(([name,foods],i)=>`<div class="daymeal"><label><input type="checkbox" data-meal="${i}" ${u.meals?.[i]?'checked':''}><h3>${tiny[i]} · ${name}</h3></label><div class="ingredients">${Object.entries(foods).map(([k,g])=>`<span>${food[k][0]} <strong>${k==='eg'?'1 个':g+' g'}</strong></span>`).join('')}</div></div>`).join('');
+ $('prep').textContent='当天总份量：'+Object.entries(all).map(([k,g])=>food[k][0]+' '+(k==='eg'?'1 个':g+' g')).join('、')+'。';
+ energy();
+}
+function trend(){
+ const avg=d=>{const ns=sets(d).map(k=>s.days[k]?.weight).filter(x=>typeof x==='number');return [ns.length,ns.length?ns.reduce((a,b)=>a+b)/ns.length:null]};
+ const [n,a]=avg(date),[q,b]=avg(shift(date,-7)),delta=n>=4&&q>=4?(a-b).toFixed(2):null;
+ $('trend').innerHTML=`<div class="metric"><span class="small">本周晨重均值（${n} 次）</span><b>${a==null?'—':a.toFixed(2)+' kg'}</b></div><div class="metric"><span class="small">与上周相比（上周 ${q} 次）</span><b>${delta==null?'两周各 4 次可对比':(delta>0?'+':'')+delta+' kg'}</b></div>`;
+ $('recovery').textContent=day().feel&&day().feel!=='正常'?'今天有恢复警讯：优先吃够、不要加练或减餐；持续或明显异常及时咨询专业人员。':'连续执行 14 天再看趋势。测量尽量用同一时间与条件；月经周期、盐分和训练后酸痛都可能影响短期体重。';
+}
+function draw(){
+ const u=day(), cd=count(date), later=completed().some(k=>k>date),p=u.lift??next(date);
+ $('date').max=now();$('date').value=date;$('start').disabled=completed().length>0;
+ $('dayTitle').textContent=(date===now()?'今天 · ':'')+date.replaceAll('-','.')+' 周'+weekdays[wday(date)];
+ $('liftN').textContent=cd[0]+' / 5';$('cardioN').textContent=cd[1]+' / 4';
+ $('weekHint').textContent=week(date).slice(5)+' 至 '+shift(week(date),6).slice(5)+' · 周一刷新计数，力量顺序持续接续。没凑够次数不补课。';
+ $('weekrow').innerHTML=sets(date).map((k,i)=>{const x=s.days[k]||{};return `<button type="button" data-date="${k}" aria-pressed="${k===date}" ${k>now()?'disabled':''}><b>周${weekdays[i]}</b>${x.lift!=null?'力✓':''}${x.cardio?' 有✓':''}${x.lift==null&&!x.cardio?'·':''}</button>`}).join('');
+ $('weight').value=u.weight??'';$('waist').value=u.waist??'';$('feel').value=u.feel||'';
+ $('minutes').value=u.cardio??'';$('cardioDone').textContent=u.cardio?'更新有氧分钟':'记一次有氧';
+ $('cardioDone').disabled=!u.cardio&&cd[1]>=4;$('cardioClear').hidden=!u.cardio;
+ $('cardioAdvice').textContent=cd[1]>=4&&!u.cardio?'本周 4 次已完成，不需要额外补有氧。':(p===2&&cd[0]<5?'若今天下午打算练腿，早上可不做有氧，或只轻松走 10–15 分钟。':'快走、平缓单车或椭圆机 15–25 分钟；如果平时很少做，从 10–15 分钟开始。');
+ $('queue').textContent=u.lift!=null?'已完成 · '+parts[p]:cd[0]>=5?'本周力量已达 5 次':'下一次 · '+parts[p];
+ $('liftHint').textContent=u.lift!=null?'下次接 '+parts[(p+1)%3]+'。':later?'这天之后已有力量记录，为保留已完成的顺序，此处不回填力量。':cd[0]>=5?'下周继续接 '+parts[p]+'，不会从背重新开始。':'背 → 肩 → 腿＋小臂 → 背。首次可在设置里选接哪项，今天休息就不用改顺序。';
+ $('liftDone').disabled=u.lift!=null||later||cd[0]>=5;$('liftDone').textContent=u.lift!=null?'本次已打卡':'完成本次力量';
+ $('liftClear').hidden=u.lift==null||later;
+ $('exerciseList').innerHTML='<div class="small note">4 个动作栏 · 可到设置填入你的安排</div>'+(u.lift!=null&&u.liftMoves?u.liftMoves:s.moves[p]).map((n,i)=>`<label class="entry"><input type="checkbox" data-move="${i}" ${u.check?.[i]?'checked':''} ${(!n||later||(u.lift==null&&cd[0]>=5))?'disabled':''}><span>${i+1}. ${n?e(n):'待填写动作'}</span></label>`).join('');
+ drawFood();trend();
+}
+function setup(){
+ $('age').value=s.age;$('activity').value=s.activity;$('height').value=s.height;$('body').value=s.body;$('start').value=s.start;
+ $('templates').innerHTML=parts.map((n,i)=>`<div class="setup"><h3>${n}</h3><div class="cols">${s.moves[i].map((v,j)=>`<label class="field">动作 ${j+1}<input type="text" maxlength="75" data-part="${i}" data-index="${j}" value="${e(v)}" placeholder="填动作和组次"></label>`).join('')}</div></div>`).join('');
+}
+function selectDate(v){if(!/^\d{4}-\d\d-\d\d$/.test(v)||v>now()||!Number.isFinite(Date.parse(v)))return;date=v;draw()}
+$('date').onchange=()=>{selectDate($('date').value);$('date').value=date;};
+$('weekrow').onclick=x=>{const b=x.target.closest('[data-date]');if(b){selectDate(b.dataset.date);$('weekrow').querySelector('[aria-pressed=true]').focus()}};
+['weight','waist'].forEach(k=>$(k).onchange=()=>{const n=$(k);if(!n.validity.valid){n.reportValidity();return}write(k,n.value===''?null:+n.value);trend()});
+$('feel').onchange=()=>{write('feel',$('feel').value);trend()};
+$('minutes').addEventListener('keydown',x=>{if(x.key==='Enter')$('cardioDone').click()});
+$('cardioDone').onclick=()=>{const n=$('minutes');if(!n.validity.valid){n.reportValidity();return}if(!n.value){n.focus();n.placeholder='先填分钟数';return}if(!day().cardio&&count(date)[1]>=4)return;write('cardio',+n.value);draw()};
+$('cardioClear').onclick=()=>{write('cardio',null);draw()};
+$('liftDone').onclick=()=>{if(day().lift!=null||count(date)[0]>=5||completed().some(k=>k>date))return;const d=ensure();d.lift=next(date);d.liftMoves=[...s.moves[d.lift]];save();draw()};
+$('liftClear').onclick=()=>{if(completed().some(k=>k>date))return;const d=ensure();d.lift=null;delete d.liftMoves;save();draw()};
+$('exerciseList').onchange=x=>{if(x.target.dataset.move==null)return;const d=ensure();d.check??={};d.check[x.target.dataset.move]=x.target.checked;save()};
+$('mode').onchange=()=>{write('mode',$('mode').value);drawFood()};
+$('meals').onchange=x=>{if(x.target.dataset.meal==null)return;const d=ensure();d.meals??={};d.meals[x.target.dataset.meal]=x.target.checked;save()};
+$('templates').onchange=x=>{const {part,index}=x.target.dataset;if(part==null)return;s.moves[part][index]=x.target.value.trim();save();draw()};
+['age','activity','height','body'].forEach(k=>$(k).onchange=()=>{if(!$(k).validity.valid){$(k).reportValidity();energy();return}s[k]=$(k).value;save();energy()});
+$('start').onchange=()=>{if(completed().length)return;s.start=+$('start').value;save();draw()};
+function decode(v){
+ if(!v||typeof v.days!=='object'||!v.days||Array.isArray(v.days)||!Array.isArray(v.moves)||v.moves.length!==3||v.moves.some(x=>!Array.isArray(x)||x.length!==4))throw Error('格式不匹配');
+ const out=empty();out.moves=v.moves.map(x=>x.map(y=>typeof y==='string'?y.slice(0,75):''));
+ out.age=parseNum(v.age??'',20,100)??'';out.height=parseNum(v.height??'',120,220)??'';out.body=parseNum(v.body??'',35,250)??'';out.start=[0,1,2].includes(v.start)?v.start:0;out.activity=['low','mid','high'].includes(v.activity)?v.activity:'';
+ for(const [k,u] of Object.entries(v.days).slice(0,3700)){
+  if(!/^\d{4}-\d\d-\d\d$/.test(k)||!Number.isFinite(Date.parse(k))||!u||typeof u!=='object'||Array.isArray(u))continue;
+  const d={lift:[0,1,2].includes(u.lift)?u.lift:null,cardio:parseNum(u.cardio??'',1,180),weight:parseNum(u.weight??'',25,250),waist:parseNum(u.waist??'',35,200),mode:Object.hasOwn(modeNames,u.mode)?u.mode:'',feel:['正常','明显饥饿或疲劳','力量下降或睡眠变差','月经异常'].includes(u.feel)?u.feel:'',check:{},meals:{}};
+  if(Array.isArray(u.liftMoves)&&u.liftMoves.length===4)d.liftMoves=u.liftMoves.map(x=>typeof x==='string'?x.slice(0,75):'');
+  for(let i=0;i<4;i++){d.check[i]=u.check?.[i]===true;d.meals[i]=u.meals?.[i]===true}
+  out.days[k]=d;
+ }
+ return out;
+}
+$('backup').onclick=()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({version:2,...s},null,2)],{type:'application/json'}));a.href=url;a.download='五练工作台备份-'+now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{
+ if(f.size>2000000)throw Error('文件过大');const v=JSON.parse(await f.text());if(v.version!==2)throw Error('需要新版工作台导出的 JSON');
+ const incoming=decode(v);
+ if(confirm('导入会替换此浏览器的新版记录和动作配置。若需要保留，请先取消并下载现有备份。继续导入？')){s=incoming;save();setup();draw();if(usable)$('storageMsg').textContent='已导入。记录仍只保存在当前浏览器；不会自动同步。'}
+ }catch(err){$('storageMsg').textContent='导入失败：'+err.message}finally{$('file').value=''}};
+try{const v=localStorage.getItem(key);if(v)s=decode(JSON.parse(v));}catch{usable=false}
+if(!usable)$('storageMsg').textContent='本地存储未读到，先检查浏览器设置或导入备份。';
+setup();draw();
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
